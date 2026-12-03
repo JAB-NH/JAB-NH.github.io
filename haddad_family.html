@@ -578,6 +578,8 @@
                     const safeId = p.id.replace(/'/g, "\\'");
                     const capText = (p.caption || "").trim();
                     const escapedCap = capText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+                    const capSingle = capText.replace(/\s*\n+\s*/g, " — ");
+                    const escapedCapDisplay = capSingle.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
                     const verQ = p.v ? ("?v=" + encodeURIComponent(p.v)) : "";
 
                     html += `
@@ -604,8 +606,11 @@
                             </div>
 
                             <!-- Card Footer -->
-                            <div class="px-2.5 py-2 bg-white border-t border-gray-100 flex items-center justify-between text-xs text-gray-600 mt-auto">
-                                <span class="truncate font-medium" title="${p.name}">${p.name.replace('.jpg', '')}</span>
+                            <div class="px-2.5 py-2 bg-white border-t border-gray-100 flex items-start justify-between gap-2 text-xs text-gray-600 mt-auto">
+                                ${capText
+                                    ? `<span onclick="openLightbox(${globalFilteredIdx})" class="font-semibold text-gray-800 leading-snug line-clamp-2 cursor-pointer hover:text-brand-teal" title="${escapedCapDisplay}">${escapedCapDisplay}</span>`
+                                    : `<span class="truncate font-medium text-gray-500" title="${p.name}">${p.name.replace('.jpg', '')}</span>`
+                                }
                                 <a href="${p.full}${verQ}" download="${p.name}" onclick="event.stopPropagation()" class="text-brand-teal hover:text-teal-800 font-bold shrink-0 ml-1" title="Download this single photo (${kb} KB)">
                                     ⬇
                                 </a>
@@ -754,9 +759,11 @@
                 currentLightboxIndex = filteredIdx;
                 const p = filteredPhotos[currentLightboxIndex];
                 const verQ = p.v ? ("?v=" + encodeURIComponent(p.v)) : "";
+                const lbCap = (p.caption || "").trim().replace(/\s*\n+\s*/g, " — ");
                 document.getElementById("lb-image").src = p.full + verQ;
                 document.getElementById("lb-decade-badge").textContent = p.decade;
-                document.getElementById("lb-filename").textContent = p.name;
+                document.getElementById("lb-filename").textContent = lbCap || p.name;
+                document.getElementById("lb-filename").title = lbCap || p.name;
                 document.getElementById("lb-counter").textContent = `(${currentLightboxIndex + 1} of ${filteredPhotos.length.toLocaleString()})`;
                 const lbCapEl = document.getElementById("lb-caption-text");
                 if (lbCapEl) {
