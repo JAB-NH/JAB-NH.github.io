@@ -59,91 +59,1286 @@
     </nav>
 
     <!-- Main Content -->
-    
-<main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-<div class="max-w-6xl mx-auto">
-    <div class="mb-8 flex items-center justify-between border-b pb-4">
-        <h1 class="text-4xl font-bold text-gray-900">Bates Family</h1>
-        <a href="pictures.html" class="text-brand-teal hover:underline">&larr; Back to Family Pictures</a>
-    </div>
-    
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-10">
-        <!-- Main Photo Display -->
-        <div class="relative w-full aspect-video bg-gray-100 rounded-lg overflow-hidden mb-6">
-            <img id="carouselMainImage" src="assets/img/BatesFamily/Bates%20Family%20Group%20Photo.jpg" class="absolute inset-0 w-full h-full object-contain" alt="Bates Family Main Photo">
-            
-            <!-- Navigation Arrows -->
-            <button onclick="prevImage()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-full p-3 hover:bg-opacity-75 transition focus:outline-none">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-                </svg>
-            </button>
-            <button onclick="nextImage()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white rounded-full p-3 hover:bg-opacity-75 transition focus:outline-none">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-            </button>
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+        <script src="assets/img/BatesArchive/manifest.js?v=20261203"></script>
+
+        <div class="max-w-7xl mx-auto pb-28">
+            <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-4 gap-2">
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-900">Bates Family</h1>
+                    <p class="text-gray-600 mt-1">
+                        Browse by decade, view full-screen, or download photos. <strong>All downloads automatically organize your saved photos into separate Decade folders</strong> (e.g., <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">1940s/</code>, <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">1950s/</code>, <code class="text-xs bg-gray-100 px-1.5 py-0.5 rounded">Highlights/</code>).
+                    </p>
+                </div>
+                <a href="pictures.html" class="text-brand-teal hover:underline font-medium shrink-0">&larr; Back to Family Pictures</a>
+            </div>
+
+            <!-- How Downloading Works & Simple 3-Step Guide Banner -->
+            <div class="bg-brand-peach-light rounded-2xl shadow-sm border border-orange-200 p-5 mb-6">
+                <div class="flex flex-col gap-4">
+                    <div class="space-y-2 w-full">
+                        <h2 class="text-base sm:text-lg font-bold text-gray-900 flex items-center gap-2">
+                            <span>📂 Simple 3-Step Photo &amp; Slideshow Download</span>
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm font-bold text-gray-800 pt-1">
+                            <div class="bg-white/90 px-3.5 py-2.5 rounded-xl border border-orange-200 shadow-sm flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-brand-teal text-white flex items-center justify-center text-xs font-extrabold shrink-0">1</span>
+                                <span>CHOOSE DECADE(S) BELOW</span>
+                            </div>
+                            <div class="bg-white/90 px-3.5 py-2.5 rounded-xl border border-orange-200 shadow-sm flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-extrabold shrink-0">2</span>
+                                <span>FILL YOUR BASKET</span>
+                            </div>
+                            <div class="bg-white/90 px-3.5 py-2.5 rounded-xl border border-orange-200 shadow-sm flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-brand-dark text-white flex items-center justify-center text-xs font-extrabold shrink-0">3</span>
+                                <span>CLICK DOWNLOAD AT BOTTOM</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <button onclick="selectAllVisible()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition flex items-center gap-2" title="Add all photos from your chosen decade(s) into your download basket">
+                            <span>🛒 Fill Your Basket for Later Download (<span id="btn-top-select-all-count">0</span> Photos)</span>
+                        </button>
+                        <button onclick="selectEntireArchive()" class="px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-gray-800 text-white font-bold text-sm shadow-md transition flex items-center gap-2" title="Add all Bates Family archive photos across every decade into your download basket">
+                            <span>🛒 Fill Basket: All Decades (<span id="btn-top-all-archive-count">166</span> Photos)</span>
+                        </button>
+                        <a href="Bates_Family_Slideshow_Player.html?v=20261203" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-400/50 font-bold text-sm shadow-md transition flex items-center gap-2" title="Preview the Bates Family Slideshow Player online">
+                            <span>📺 Preview Slideshow</span>
+                        </a>
+                        <a href="Bates_Family_Photo_Download_Instructions.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white border border-blue-400/40 font-bold text-sm shadow-md transition flex items-center gap-2" title="Open printable 1-page Detailed Download Instructions">
+                            <span>📄 Detailed Download Instructions</span>
+                        </a>
+                    </div>
+                    <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-700">
+                        <label class="inline-flex items-center gap-2 font-semibold text-gray-800 bg-white/90 px-3 py-1.5 rounded-xl border border-orange-300 cursor-pointer shadow-sm">
+                            <input type="checkbox" id="chk-include-player-top" checked onchange="syncIncludePlayerCheckbox(this.checked)" class="w-4 h-4 accent-teal-600 rounded cursor-pointer">
+                            <span>Include Slideshow Player (<code class="font-bold">.HTML</code> + <code class="font-bold">.JS</code> Auto-Loader) <span class="font-normal text-gray-600">&mdash; Automatically merges new &amp; existing decades</span></span>
+                        </label>
+                    </div>
+                </div>
+                <!-- Progress bar for bulk downloads when active -->
+                <div id="bulk-download-status" class="hidden mt-3 pt-3 border-t border-orange-200 text-sm font-semibold text-brand-teal flex items-center justify-between">
+                    <span id="bulk-download-status-text">Preparing for Immediate Download...</span>
+                    <span id="bulk-download-pct" class="font-bold"></span>
+                </div>
+            </div>
+
+            <!-- Summary Counters & Step 1: Multi-Decade Filter Bar -->
+            <div class="bg-white rounded-2xl shadow-md border border-gray-200 p-5 mb-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4 pb-3 border-b border-gray-100">
+                    <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-brand-teal text-white text-xs font-bold">1</span>
+                        Choose Decade(s) to View <span class="text-xs font-normal text-gray-500">(Click one or toggle multiple decades together; 0-count decades are ready for future additions)</span>
+                    </h2>
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                        <span class="px-3 py-1.5 rounded-lg bg-brand-peach-light border border-orange-200 text-gray-800">
+                            Total Archive: <strong id="stat-total-photos">166</strong>
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                            Captioned: <strong id="stat-captioned-photos">138</strong>
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-800">
+                            Showing: <strong id="stat-showing-photos" class="text-brand-teal">0</strong>
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800">
+                            Selected: <strong id="stat-selected-photos">0</strong>
+                        </span>
+                        <button onclick="selectAllDecades()" class="px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition">
+                            Show All Decades
+                        </button>
+                        <button onclick="toggleMultiDecadeMode()" id="btn-multi-mode" class="px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-300 text-brand-teal hover:bg-teal-100 transition">
+                            Multi-Decade Toggle: ON
+                        </button>
+                    </div>
+                </div>
+
+                <div id="decade-pills-container" class="flex flex-wrap gap-2.5">
+                    <!-- Populated dynamically from manifest -->
+                </div>
+            </div>
+
+            <!-- Step 2: Toolbar (Selection Controls, Search, Page Size) -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold mr-1">2</span>
+                    <button onclick="selectAllVisible()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm transition" title="Add all photos from your chosen decade(s) into your basket for download">
+                        <span>🛒 Fill Your Basket for Later Download (<span id="btn-select-all-count">0</span>)</span>
+                    </button>
+                    <button onclick="selectEntireArchive()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-teal hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition" title="Add all archive photos across every decade into your basket">
+                        <span>🛒 Fill Basket: All <span id="btn-toolbar-all-archive-count">166</span> Photos</span>
+                    </button>
+                    <button onclick="clearSelection()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold transition">
+                        <span>✕ Empty Basket</span>
+                    </button>
+                    <button onclick="filterSelectedOnly()" id="btn-view-selected" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-semibold transition">
+                        <span>🛒 View Selected Only (<span id="btn-selected-count">0</span>)</span>
+                    </button>
+                    <button onclick="filterCaptionedOnly()" id="btn-view-captioned" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-950 text-sm font-semibold transition" title="Show only photos with family captions">
+                        <span>🏷️ Captioned Only (<span id="btn-captioned-count">138</span>)</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="relative">
+                        <input type="text" id="photo-search-input" oninput="onSearchChange()" placeholder="Search captions, names, or photo ID..." class="pl-3 pr-8 py-1.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-teal w-64">
+                    </div>
+                    <label class="text-xs font-semibold text-gray-600 flex items-center gap-1.5">
+                        <span>Per Page:</span>
+                        <select id="page-size-select" onchange="onPageSizeChange()" class="border border-gray-300 rounded-lg px-2 py-1.5 text-sm bg-white">
+                            <option value="60">60 photos</option>
+                            <option value="120" selected>120 photos</option>
+                            <option value="240">240 photos</option>
+                            <option value="9999">All in View</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Top Pagination Bar -->
+            <div id="pagination-top" class="flex flex-wrap items-center justify-between gap-4 mb-4 px-1"></div>
+
+            <!-- Photo Grid -->
+            <div id="photo-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Bottom Pagination Bar -->
+            <div id="pagination-bottom" class="flex flex-wrap items-center justify-between gap-4 mt-8 px-1"></div>
         </div>
-        
-        <!-- Thumbnail Strip -->
-        <div class="flex overflow-x-auto space-x-4 py-2 px-1 scrollbar-hide" id="thumbnailStrip">
-            <img src="assets/img/BatesFamily/2026-08-24.png" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(0, this)" id="thumb-0"><img src="assets/img/BatesFamily/Bates%20Family%20Group%20Photo.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(1, this)" id="thumb-1"><img src="assets/img/BatesFamily/Bates%20Kids005.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(2, this)" id="thumb-2"><img src="assets/img/BatesFamily/BatesFamily1952.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(3, this)" id="thumb-3"><img src="assets/img/BatesFamily/Gwenyth.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(4, this)" id="thumb-4"><img src="assets/img/BatesFamily/Houses008.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(5, this)" id="thumb-5"><img src="assets/img/BatesFamily/IMG_0124.HEIC" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(6, this)" id="thumb-6"><img src="assets/img/BatesFamily/IMG_0334.PNG" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(7, this)" id="thumb-7"><img src="assets/img/BatesFamily/IMG_0350.HEIC" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(8, this)" id="thumb-8"><img src="assets/img/BatesFamily/IMG_0389.HEIC" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(9, this)" id="thumb-9"><img src="assets/img/BatesFamily/IMG_1101.JPG" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(10, this)" id="thumb-10"><img src="assets/img/BatesFamily/IMG_1120.JPG" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(11, this)" id="thumb-11"><img src="assets/img/BatesFamily/IMG_1602.JPG" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(12, this)" id="thumb-12"><img src="assets/img/BatesFamily/IMG_2344.JPG" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(13, this)" id="thumb-13"><img src="assets/img/BatesFamily/IMG_2501.JPG" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(14, this)" id="thumb-14"><img src="assets/img/BatesFamily/jimmy.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(15, this)" id="thumb-15"><img src="assets/img/BatesFamily/Judy%20Nancy%20Jimmy%20850%20Hotham.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(16, this)" id="thumb-16"><img src="assets/img/BatesFamily/judy.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(17, this)" id="thumb-17"><img src="assets/img/BatesFamily/Maternal%20Grandparents.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(18, this)" id="thumb-18"><img src="assets/img/BatesFamily/nancy.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(19, this)" id="thumb-19"><img src="assets/img/BatesFamily/Peter.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(20, this)" id="thumb-20"><img src="assets/img/BatesFamily/Woodstock001.jpg" class="h-24 w-auto shrink-0 object-contain rounded cursor-pointer opacity-60 hover:opacity-100 transition duration-200" onclick="setImage(21, this)" id="thumb-21">
+
+        <!-- Floating Bottom Download Basket Bar -->
+        <div id="download-basket-bar" class="fixed bottom-0 inset-x-0 z-40 transform translate-y-full transition-transform duration-300 bg-brand-dark/95 backdrop-blur-md text-white border-t-2 border-brand-teal shadow-2xl">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-brand-teal text-white text-sm font-extrabold">3</span>
+                    <div>
+                        <div class="font-bold text-base sm:text-lg">
+                            <span id="basket-count" class="text-brand-peach">0</span> Photos in Basket &mdash; <span class="text-emerald-300">Ready for Immediate Download</span>
+                            <span class="text-xs sm:text-sm font-normal text-gray-300 ml-1">(<span id="basket-size-mb">0.0</span> MB)</span>
+                        </div>
+                        <div id="basket-status-text" class="text-xs text-gray-300">
+                            Automatically includes Decade folders + Slideshow Player (.HTML) + Auto-Loader (.JS)
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-center sm:justify-end">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-gray-200 bg-gray-800/90 px-3 py-2 rounded-lg border border-gray-600 cursor-pointer" title="Bundles Bates_Family_Slideshow_Player.html and norgem_extracted_manifest.js, which automatically merge all old and new decades.">
+                        <input type="checkbox" id="chk-include-player-basket" checked onchange="syncIncludePlayerCheckbox(this.checked)" class="w-4 h-4 accent-teal-500 rounded cursor-pointer">
+                        <span>Include Slideshow (.HTML + .JS)</span>
+                    </label>
+                    <button onclick="clearSelection()" class="px-3.5 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-200 text-xs sm:text-sm font-semibold border border-gray-600 transition">
+                        Empty Basket
+                    </button>
+                    <button onclick="downloadSelectedAsZip()" id="btn-download-zip" class="px-6 py-2.5 rounded-xl bg-brand-teal hover:bg-teal-500 text-white font-extrabold text-sm sm:text-base shadow-lg ring-2 ring-teal-300/50 transition flex items-center gap-2">
+                        <span>⬇ Immediate Download (.ZIP)</span>
+                    </button>
+                </div>
+            </div>
         </div>
-    </div>
-</div>
 
-<style>
-    .scrollbar-hide::-webkit-scrollbar {
-        display: none;
-    }
-    .scrollbar-hide {
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-    }
-    .thumb-active {
-        opacity: 1 !important;
-        border: 2px solid #319795;
-    }
-</style>
+        <!-- Full-Screen Lightbox Modal -->
+        <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex flex-col justify-between p-3 sm:p-6">
+            <!-- Top bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 text-white z-10">
+                <div class="flex items-center gap-3">
+                    <button onclick="closeLightbox()" class="px-3.5 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-600 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition" title="Return to Thumbnail Grid (Browser Back or Esc)">
+                        <span>&larr; Back to Photos</span>
+                    </button>
+                    <span id="lb-decade-badge" class="px-3 py-1 rounded-full bg-brand-teal text-white text-xs font-bold uppercase tracking-wider">1940s</span>
+                    <span id="lb-filename" class="text-sm sm:text-base font-semibold text-gray-200 truncate max-w-xs sm:max-w-md"></span>
+                    <span id="lb-counter" class="text-xs text-gray-400"></span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <button id="lb-select-btn" onclick="toggleSelectFromLightbox()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition">
+                        ✓ Select Photo
+                    </button>
+                    <a id="lb-download-single" href="#" download class="px-3.5 py-1.5 rounded-lg bg-brand-teal hover:bg-teal-600 text-white text-xs sm:text-sm font-bold transition">
+                        ⬇ Download Single Photo
+                    </a>
+                    <button onclick="closeLightbox()" class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white text-lg leading-none" title="Close (Esc)">
+                        ✕
+                    </button>
+                </div>
+            </div>
 
-<script>
-    const images = ['assets/img/BatesFamily/2026-08-24.png', 'assets/img/BatesFamily/Bates%20Family%20Group%20Photo.jpg', 'assets/img/BatesFamily/Bates%20Kids005.jpg', 'assets/img/BatesFamily/BatesFamily1952.jpg', 'assets/img/BatesFamily/Gwenyth.jpg', 'assets/img/BatesFamily/Houses008.jpg', 'assets/img/BatesFamily/IMG_0124.HEIC', 'assets/img/BatesFamily/IMG_0334.PNG', 'assets/img/BatesFamily/IMG_0350.HEIC', 'assets/img/BatesFamily/IMG_0389.HEIC', 'assets/img/BatesFamily/IMG_1101.JPG', 'assets/img/BatesFamily/IMG_1120.JPG', 'assets/img/BatesFamily/IMG_1602.JPG', 'assets/img/BatesFamily/IMG_2344.JPG', 'assets/img/BatesFamily/IMG_2501.JPG', 'assets/img/BatesFamily/jimmy.jpg', 'assets/img/BatesFamily/Judy%20Nancy%20Jimmy%20850%20Hotham.jpg', 'assets/img/BatesFamily/judy.jpg', 'assets/img/BatesFamily/Maternal%20Grandparents.jpg', 'assets/img/BatesFamily/nancy.jpg', 'assets/img/BatesFamily/Peter.jpg', 'assets/img/BatesFamily/Woodstock001.jpg'];
-    let currentIndex = images.indexOf("assets/img/BatesFamily/Bates%20Family%20Group%20Photo.jpg");
-    if (currentIndex === -1) currentIndex = 0;
+            <!-- Center Image Area -->
+            <div class="relative flex-grow flex items-center justify-center my-2 overflow-hidden" onclick="if(event.target===this) closeLightbox()">
+                <button onclick="lightboxPrev()" class="absolute left-2 sm:left-4 z-20 p-3 sm:p-4 rounded-full bg-gray-900/80 hover:bg-gray-800 text-white border border-gray-700 transition" title="Previous Photo">
+                    &#10094;
+                </button>
+                <img id="lb-image" src="" alt="Full Resolution Preview" class="max-h-[78vh] max-w-[90vw] object-contain rounded shadow-2xl">
+                <button onclick="lightboxNext()" class="absolute right-2 sm:right-4 z-20 p-3 sm:p-4 rounded-full bg-gray-900/80 hover:bg-gray-800 text-white border border-gray-700 transition" title="Next Photo">
+                    &#10095;
+                </button>
+            </div>
 
-    function updateCarousel() {
-        document.getElementById('carouselMainImage').src = images[currentIndex];
-        document.querySelectorAll('#thumbnailStrip img').forEach((img, idx) => {
-            if (idx === currentIndex) {
-                img.classList.add('thumb-active');
-                img.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-            } else {
-                img.classList.remove('thumb-active');
+            <!-- Bottom caption -->
+            <div class="text-center space-y-1.5">
+                <div id="lb-caption-text" class="hidden text-sm sm:text-base font-bold text-amber-200 bg-gray-900/90 border border-amber-500/40 px-4 py-1.5 rounded-xl inline-block max-w-3xl"></div>
+                <div class="text-xs text-gray-400">
+                    Use <kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">&larr;</kbd> <kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">&rarr;</kbd> arrow keys to navigate &bull; Press <kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">Space</kbd> to Select/Unselect &bull; Press <kbd class="px-1.5 py-0.5 bg-gray-800 rounded border border-gray-700">Esc</kbd> to Close
+                </div>
+            </div>
+        </div>
+
+        <script>
+        (function() {
+            const manifest = window.BATES_ARCHIVE_MANIFEST || { total_photos: 0, decades: [], decade_summary: {}, photos: [] };
+            const allPhotos = manifest.photos || [];
+            const photoMap = new Map();
+            allPhotos.forEach(p => photoMap.set(p.id, p));
+
+            let activeDecades = new Set(["1940s"]);
+            let userHasTouchedDecades = false;
+            let autoSelectActiveDecades = false;
+            let multiDecadeMode = true;
+            let selectedPhotoIds = new Set();
+            let showSelectedOnly = false;
+            let showCaptionedOnly = false;
+            let searchQuery = "";
+            let pageSize = 120;
+            let currentPage = 1;
+            let filteredPhotos = [];
+            let currentLightboxIndex = -1;
+
+            function recordKnownZipFolderName(folderName) {
+                if (!folderName) return;
+                try {
+                    const existing = new Set(JSON.parse(localStorage.getItem("bates_known_zip_folders_v1") || "[]"));
+                    existing.add(folderName);
+                    localStorage.setItem("bates_known_zip_folders_v1", JSON.stringify(Array.from(existing)));
+                } catch (e) {}
             }
-        });
-    }
 
-    function setImage(index, element) {
-        currentIndex = index;
-        updateCarousel();
-    }
+            function getKnownZipFolderNames() {
+                const base = new Set([
+                    "Bates_Family",
+                    "Bates_Family_Photo_Archive"
+                ]);
+                for (let i = 1; i <= 20; i++) base.add(`Bates_Family_Photo_Archive (${i})`);
+                try {
+                    const saved = JSON.parse(localStorage.getItem("bates_known_zip_folders_v1") || "[]");
+                    if (Array.isArray(saved)) saved.forEach(fn => { if (fn) base.add(fn); });
+                } catch (e) {}
+                return Array.from(base);
+            }
 
-    function prevImage() {
-        currentIndex = (currentIndex - 1 + images.length) % images.length;
-        updateCarousel();
-    }
+            try {
+                const saved = sessionStorage.getItem("bates_selected_photos");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (!sessionStorage.getItem("bates_v1_clean_slate")) {
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            const dateStr = new Date().toISOString().slice(0, 10);
+                            recordKnownZipFolderName(`Bates_Family_Selected_${parsed.length}_Photos_${dateStr}`);
+                        }
+                        sessionStorage.removeItem("bates_selected_photos");
+                        sessionStorage.setItem("bates_v1_clean_slate", "1");
+                    } else if (Array.isArray(parsed)) {
+                        parsed.forEach(id => {
+                            if (photoMap.has(id)) selectedPhotoIds.add(id);
+                        });
+                    }
+                } else {
+                    sessionStorage.setItem("bates_v1_clean_slate", "1");
+                }
+            } catch (e) {}
 
-    function nextImage() {
-        currentIndex = (currentIndex + 1) % images.length;
-        updateCarousel();
-    }
-    
-    document.addEventListener('DOMContentLoaded', () => {
-        updateCarousel();
-    });
-</script>
-</main>
+            function saveSelection() {
+                try {
+                    sessionStorage.setItem("bates_selected_photos", JSON.stringify(Array.from(selectedPhotoIds)));
+                } catch (e) {}
+            }
 
+            function init() {
+                const totalCount = manifest.total_photos || allPhotos.length;
+                document.getElementById("stat-total-photos").textContent = totalCount.toLocaleString();
+                const topAllEl = document.getElementById("btn-top-all-archive-count");
+                if (topAllEl) topAllEl.textContent = totalCount.toLocaleString();
+                const toolbarAllEl = document.getElementById("btn-toolbar-all-archive-count");
+                if (toolbarAllEl) toolbarAllEl.textContent = totalCount.toLocaleString();
+
+                const totalCap = manifest.total_captioned || allPhotos.filter(p => p.caption && p.caption.trim()).length;
+                const capStatEl = document.getElementById("stat-captioned-photos");
+                if (capStatEl) capStatEl.textContent = totalCap.toLocaleString();
+                const capBtnCountEl = document.getElementById("btn-captioned-count");
+                if (capBtnCountEl) capBtnCountEl.textContent = totalCap.toLocaleString();
+
+                const nonEmptyDecades = (manifest.decades || []).filter(d => (manifest.decade_summary[d]?.count || 0) > 0);
+                if (nonEmptyDecades.length > 0) {
+                    activeDecades = new Set([nonEmptyDecades.includes("1940s") ? "1940s" : nonEmptyDecades[0]]);
+                }
+                renderDecadePills();
+                applyFiltersAndRender();
+                updateBasketUI();
+            }
+
+            window.toggleMultiDecadeMode = function() {
+                multiDecadeMode = !multiDecadeMode;
+                const btn = document.getElementById("btn-multi-mode");
+                btn.textContent = "Multi-Decade Toggle: " + (multiDecadeMode ? "ON" : "OFF");
+                btn.className = multiDecadeMode
+                    ? "px-3 py-1.5 rounded-lg bg-teal-50 border border-teal-300 text-brand-teal font-semibold transition"
+                    : "px-3 py-1.5 rounded-lg bg-gray-100 border border-gray-300 text-gray-600 font-semibold transition";
+            };
+
+            window.selectAllDecades = function() {
+                showSelectedOnly = false;
+                userHasTouchedDecades = true;
+                const nonEmpty = (manifest.decades || []).filter(d => (manifest.decade_summary[d]?.count || 0) > 0);
+                activeDecades = new Set(nonEmpty);
+                currentPage = 1;
+                renderDecadePills();
+                applyFiltersAndRender();
+                if (autoSelectActiveDecades) {
+                    syncActiveDecadesToSelection();
+                }
+            };
+
+            window.toggleDecade = function(decade) {
+                if ((manifest.decade_summary[decade]?.count || 0) === 0) return;
+                showSelectedOnly = false;
+                if (!multiDecadeMode) {
+                    activeDecades = new Set([decade]);
+                } else if (!userHasTouchedDecades) {
+                    userHasTouchedDecades = true;
+                    activeDecades = new Set([decade]);
+                } else {
+                    if (activeDecades.has(decade)) {
+                        if (activeDecades.size > 1) activeDecades.delete(decade);
+                    } else {
+                        activeDecades.add(decade);
+                    }
+                }
+                userHasTouchedDecades = true;
+                currentPage = 1;
+                renderDecadePills();
+                applyFiltersAndRender();
+                if (autoSelectActiveDecades) {
+                    syncActiveDecadesToSelection();
+                }
+            };
+
+            function syncActiveDecadesToSelection() {
+                selectedPhotoIds.clear();
+                filteredPhotos.forEach(p => selectedPhotoIds.add(p.id));
+                saveSelection();
+                renderGrid();
+                updateBasketUI();
+            }
+
+            function renderDecadePills() {
+                const container = document.getElementById("decade-pills-container");
+                const decades = manifest.decades || [];
+                const allNonEmpty = decades.filter(d => (manifest.decade_summary[d]?.count || 0) > 0);
+                const isAllActive = !showSelectedOnly && allNonEmpty.length > 0 && allNonEmpty.every(d => activeDecades.has(d));
+
+                let html = `
+                    <button onclick="selectAllDecades()" class="px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 border ${
+                        isAllActive
+                            ? 'bg-brand-dark text-white border-brand-dark shadow-md'
+                            : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100'
+                    }">
+                        <span>All Decades</span>
+                        <span class="px-2 py-0.5 text-xs rounded-full ${isAllActive ? 'bg-white/20 text-white' : 'bg-gray-200 text-gray-700'}">
+                            ${allPhotos.length.toLocaleString()}
+                        </span>
+                    </button>
+                `;
+
+                decades.forEach(dec => {
+                    const count = manifest.decade_summary[dec]?.count || 0;
+                    if (count === 0) {
+                        html += `
+                            <button disabled title="Ready for future Bates Family photos" class="px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 border border-dashed bg-gray-50 text-gray-400 border-gray-300 opacity-65 cursor-not-allowed">
+                                <span>${dec}</span>
+                                <span class="px-2 py-0.5 text-xs rounded-full bg-gray-200/80 text-gray-500">0</span>
+                            </button>
+                        `;
+                        return;
+                    }
+                    const active = !showSelectedOnly && activeDecades.has(dec);
+                    html += `
+                        <button onclick="toggleDecade('${dec}')" class="px-4 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 border ${
+                            active
+                                ? 'bg-brand-teal text-white border-brand-teal shadow-md'
+                                : 'bg-white text-gray-800 border-gray-300 hover:border-brand-teal hover:bg-teal-50/40'
+                        }">
+                            <span>${dec}</span>
+                            <span class="px-2 py-0.5 text-xs rounded-full ${active ? 'bg-white/25 text-white' : 'bg-gray-100 text-gray-600'}">
+                                ${count.toLocaleString()}
+                            </span>
+                        </button>
+                    `;
+                });
+
+                container.innerHTML = html;
+            }
+
+            function applyFiltersAndRender() {
+                const q = searchQuery.trim().toLowerCase();
+                filteredPhotos = allPhotos.filter(p => {
+                    if (showSelectedOnly) {
+                        if (!selectedPhotoIds.has(p.id)) return false;
+                    } else {
+                        if (!activeDecades.has(p.decade)) return false;
+                    }
+                    if (showCaptionedOnly && !(p.caption && p.caption.trim())) {
+                        return false;
+                    }
+                    if (q) {
+                        const matchName = p.name.toLowerCase().includes(q);
+                        const matchDec = p.decade.toLowerCase().includes(q);
+                        const matchCap = p.caption && p.caption.toLowerCase().includes(q);
+                        if (!matchName && !matchDec && !matchCap) {
+                            return false;
+                        }
+                    }
+                    return true;
+                });
+
+                document.getElementById("stat-showing-photos").textContent = filteredPhotos.length.toLocaleString();
+                const curDecCountEl = document.getElementById("btn-current-decades-count");
+                if (curDecCountEl) curDecCountEl.textContent = filteredPhotos.length.toLocaleString();
+                const selAllCountEl = document.getElementById("btn-select-all-count");
+                if (selAllCountEl) selAllCountEl.textContent = filteredPhotos.length.toLocaleString();
+                const topSelAllCountEl = document.getElementById("btn-top-select-all-count");
+                if (topSelAllCountEl) topSelAllCountEl.textContent = filteredPhotos.length.toLocaleString();
+                const viewSelBtn = document.getElementById("btn-view-selected");
+                if (showSelectedOnly) {
+                    viewSelBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border-2 border-amber-500 bg-amber-400 text-gray-900 text-sm font-extrabold transition";
+                } else {
+                    viewSelBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 text-sm font-semibold transition";
+                }
+                const viewCapBtn = document.getElementById("btn-view-captioned");
+                if (viewCapBtn) {
+                    if (showCaptionedOnly) {
+                        viewCapBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border-2 border-orange-500 bg-orange-400 text-gray-900 text-sm font-extrabold transition";
+                    } else {
+                        viewCapBtn.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-950 text-sm font-semibold transition";
+                    }
+                }
+
+                renderGrid();
+            }
+
+            function renderPagination(totalItems, totalPages) {
+                if (totalItems === 0) return "";
+                const startIdx = (currentPage - 1) * pageSize + 1;
+                const endIdx = Math.min(totalItems, currentPage * pageSize);
+
+                let pageButtons = "";
+                if (totalPages > 1) {
+                    pageButtons += `<button onclick="goToPage(${Math.max(1, currentPage - 1)})" ${currentPage === 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border text-sm font-semibold ${currentPage === 1 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white text-gray-700 hover:bg-gray-50'}">&larr; Prev</button>`;
+                    for (let p = 1; p <= totalPages; p++) {
+                        if (totalPages > 9 && p > 2 && p < totalPages - 1 && Math.abs(p - currentPage) > 2) {
+                            if (p === 3 || p === totalPages - 2) {
+                                pageButtons += `<span class="px-1 text-gray-400">&hellip;</span>`;
+                            }
+                            continue;
+                        }
+                        pageButtons += `<button onclick="goToPage(${p})" class="px-3 py-1.5 rounded-lg border text-sm font-bold ${p === currentPage ? 'bg-brand-teal text-white border-brand-teal' : 'bg-white text-gray-700 hover:bg-gray-50'}">${p}</button>`;
+                    }
+                    pageButtons += `<button onclick="goToPage(${Math.min(totalPages, currentPage + 1)})" ${currentPage === totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border text-sm font-semibold ${currentPage === totalPages ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white text-gray-700 hover:bg-gray-50'}">Next &rarr;</button>`;
+                }
+
+                return `
+                    <div class="text-sm text-gray-600 font-medium">
+                        Showing <strong>${startIdx.toLocaleString()}&ndash;${endIdx.toLocaleString()}</strong> of <strong>${totalItems.toLocaleString()}</strong> photos
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        ${pageButtons}
+                    </div>
+                `;
+            }
+
+            window.goToPage = function(p) {
+                currentPage = p;
+                renderGrid();
+                window.scrollTo({ top: 260, behavior: "smooth" });
+            };
+
+            function renderGrid() {
+                const grid = document.getElementById("photo-grid");
+                const totalItems = filteredPhotos.length;
+                const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+                if (currentPage > totalPages) currentPage = totalPages;
+
+                const pagHtml = renderPagination(totalItems, totalPages);
+                document.getElementById("pagination-top").innerHTML = pagHtml;
+                document.getElementById("pagination-bottom").innerHTML = pagHtml;
+
+                if (totalItems === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full bg-white rounded-2xl border border-gray-200 p-12 text-center">
+                            <div class="text-4xl mb-3">📷</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-1">No Photos Match Current Filter</h3>
+                            <p class="text-gray-500 text-sm mb-4">Try selecting another decade above or clearing the search filter.</p>
+                            <button onclick="selectAllDecades()" class="px-4 py-2 rounded-lg bg-brand-teal text-white font-semibold text-sm">Show All Decades</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const sliceStart = (currentPage - 1) * pageSize;
+                const pageItems = filteredPhotos.slice(sliceStart, sliceStart + pageSize);
+
+                let html = "";
+                pageItems.forEach((p, idx) => {
+                    const globalFilteredIdx = sliceStart + idx;
+                    const isSelected = selectedPhotoIds.has(p.id);
+                    const kb = Math.round((p.bytes || 0) / 1024);
+                    const safeId = p.id.replace(/'/g, "\\'");
+                    const capText = (p.caption || "").trim();
+                    const escapedCap = capText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+                    const verQ = p.v ? ("?v=" + encodeURIComponent(p.v)) : "";
+
+                    html += `
+                        <div id="card-${p.id}" class="group relative bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition border-2 ${
+                            isSelected ? 'border-emerald-500 ring-2 ring-emerald-400/50' : 'border-gray-200'
+                        } flex flex-col">
+                            <!-- Top-Left Decade Badge -->
+                            <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-gray-900/80 text-white text-[11px] font-bold tracking-wide backdrop-blur-sm">
+                                ${p.decade}${capText ? ' &bull; 🏷️' : ''}
+                            </span>
+
+                            <!-- Top-Right Select Checkbox Button -->
+                            <button onclick="toggleSelectPhoto('${safeId}', event)" id="chk-${p.id}" class="absolute top-2 right-2 z-10 px-2.5 py-1 rounded-lg text-xs font-extrabold shadow-md transition flex items-center gap-1 ${
+                                isSelected
+                                    ? 'bg-emerald-500 text-white border border-emerald-600'
+                                    : 'bg-white/95 hover:bg-emerald-50 text-gray-800 border border-gray-300'
+                            }" title="Select photo for download">
+                                <span>${isSelected ? '✓ Selected' : '+ Select'}</span>
+                            </button>
+
+                            <!-- Thumbnail Image (Click to enlarge in Lightbox) -->
+                            <div onclick="openLightbox(${globalFilteredIdx})" class="w-full aspect-square bg-slate-800 flex items-center justify-center overflow-hidden cursor-pointer p-2">
+                                <img src="${p.thumb}${verQ}" alt="${escapedCap || p.name}" loading="lazy" class="max-w-full max-h-full object-contain shadow-md group-hover:scale-105 transition duration-300">
+                            </div>
+
+                            <!-- Card Footer -->
+                            <div class="px-2.5 py-2 bg-white border-t border-gray-100 flex items-center justify-between text-xs text-gray-600 mt-auto">
+                                <span class="truncate font-medium" title="${p.name}">${p.name.replace('.jpg', '')}</span>
+                                <a href="${p.full}${verQ}" download="${p.name}" onclick="event.stopPropagation()" class="text-brand-teal hover:text-teal-800 font-bold shrink-0 ml-1" title="Download this single photo (${kb} KB)">
+                                    ⬇
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                grid.innerHTML = html;
+            }
+
+            window.toggleSelectPhoto = function(photoId, event) {
+                if (event) event.stopPropagation();
+                if (selectedPhotoIds.has(photoId)) {
+                    selectedPhotoIds.delete(photoId);
+                } else {
+                    selectedPhotoIds.add(photoId);
+                }
+                saveSelection();
+                updateCardSelectionVisual(photoId);
+                updateBasketUI();
+                if (showSelectedOnly) {
+                    applyFiltersAndRender();
+                }
+            };
+
+            function updateCardSelectionVisual(photoId) {
+                const card = document.getElementById("card-" + photoId);
+                const chk = document.getElementById("chk-" + photoId);
+                const isSelected = selectedPhotoIds.has(photoId);
+                if (card) {
+                    card.className = `group relative bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition border-2 ${
+                        isSelected ? 'border-emerald-500 ring-2 ring-emerald-400/50' : 'border-gray-200'
+                    } flex flex-col`;
+                }
+                if (chk) {
+                    chk.className = `absolute top-2 right-2 z-10 px-2.5 py-1 rounded-lg text-xs font-extrabold shadow-md transition flex items-center gap-1 ${
+                        isSelected
+                            ? 'bg-emerald-500 text-white border border-emerald-600'
+                            : 'bg-white/95 hover:bg-emerald-50 text-gray-800 border border-gray-300'
+                    }`;
+                    chk.innerHTML = `<span>${isSelected ? '✓ Selected' : '+ Select'}</span>`;
+                }
+            }
+
+            window.selectAllVisible = function() {
+                autoSelectActiveDecades = true;
+                syncActiveDecadesToSelection();
+            };
+
+            window.selectEntireArchive = function() {
+                autoSelectActiveDecades = true;
+                window.selectAllDecades();
+                allPhotos.forEach(p => selectedPhotoIds.add(p.id));
+                saveSelection();
+                renderGrid();
+                updateBasketUI();
+            };
+
+            window.clearSelection = function() {
+                autoSelectActiveDecades = false;
+                selectedPhotoIds.clear();
+                saveSelection();
+                if (showSelectedOnly) {
+                    showSelectedOnly = false;
+                    renderDecadePills();
+                }
+                applyFiltersAndRender();
+                updateBasketUI();
+            };
+
+            window.filterSelectedOnly = function() {
+                if (selectedPhotoIds.size === 0 && !showSelectedOnly) {
+                    alert("You haven't selected any photos yet. Click '+ Select' on any photo card to add it to your basket.");
+                    return;
+                }
+                showSelectedOnly = !showSelectedOnly;
+                currentPage = 1;
+                renderDecadePills();
+                applyFiltersAndRender();
+            };
+
+            window.filterCaptionedOnly = function() {
+                showCaptionedOnly = !showCaptionedOnly;
+                if (showCaptionedOnly) {
+                    const nonEmpty = (manifest.decades || []).filter(d => (manifest.decade_summary[d]?.count || 0) > 0);
+                    activeDecades = new Set(nonEmpty);
+                }
+                currentPage = 1;
+                renderDecadePills();
+                applyFiltersAndRender();
+            };
+
+            window.onSearchChange = function() {
+                searchQuery = document.getElementById("photo-search-input").value || "";
+                currentPage = 1;
+                applyFiltersAndRender();
+            };
+
+            window.onPageSizeChange = function() {
+                pageSize = parseInt(document.getElementById("page-size-select").value, 10) || 120;
+                currentPage = 1;
+                renderGrid();
+            };
+
+            function updateBasketUI() {
+                const count = selectedPhotoIds.size;
+                let totalBytes = 0;
+                const decBreakdown = {};
+                selectedPhotoIds.forEach(id => {
+                    const p = photoMap.get(id);
+                    if (p) {
+                        totalBytes += (p.bytes || 0);
+                        decBreakdown[p.decade] = (decBreakdown[p.decade] || 0) + 1;
+                    }
+                });
+                const mb = (totalBytes / (1024 * 1024)).toFixed(1);
+
+                document.getElementById("stat-selected-photos").textContent = count.toLocaleString();
+                document.getElementById("btn-selected-count").textContent = count.toLocaleString();
+                document.getElementById("basket-count").textContent = count.toLocaleString();
+                document.getElementById("basket-size-mb").textContent = mb;
+
+                const statusEl = document.getElementById("basket-status-text");
+                if (statusEl && count > 0) {
+                    const decSummary = Object.keys(decBreakdown).map(d => `${d} (${decBreakdown[d]})`).join(", ");
+                    statusEl.textContent = `Decades included in .ZIP: ${decSummary} — Auto-loads into bundled Bates Slideshow Player`;
+                }
+
+                const bar = document.getElementById("download-basket-bar");
+                if (count > 0) {
+                    bar.classList.remove("translate-y-full");
+                } else {
+                    bar.classList.add("translate-y-full");
+                }
+            }
+
+            // Lightbox Functions with Browser Back-Button History Support
+            let lightboxHistoryPushed = false;
+
+            window.openLightbox = function(filteredIdx) {
+                if (filteredIdx < 0 || filteredIdx >= filteredPhotos.length) return;
+                const modal = document.getElementById("lightbox-modal");
+                const wasHidden = modal.classList.contains("hidden");
+
+                currentLightboxIndex = filteredIdx;
+                const p = filteredPhotos[currentLightboxIndex];
+                const verQ = p.v ? ("?v=" + encodeURIComponent(p.v)) : "";
+                document.getElementById("lb-image").src = p.full + verQ;
+                document.getElementById("lb-decade-badge").textContent = p.decade;
+                document.getElementById("lb-filename").textContent = p.name;
+                document.getElementById("lb-counter").textContent = `(${currentLightboxIndex + 1} of ${filteredPhotos.length.toLocaleString()})`;
+                const lbCapEl = document.getElementById("lb-caption-text");
+                if (lbCapEl) {
+                    lbCapEl.textContent = "";
+                    lbCapEl.classList.add("hidden");
+                }
+                const dlBtn = document.getElementById("lb-download-single");
+                dlBtn.href = p.full + verQ;
+                dlBtn.setAttribute("download", p.name);
+                updateLightboxSelectBtn(p.id);
+                modal.classList.remove("hidden");
+
+                if (wasHidden && !lightboxHistoryPushed) {
+                    try {
+                        history.pushState({ batesLightbox: true }, "", "#photo-viewer");
+                        lightboxHistoryPushed = true;
+                    } catch (e) {}
+                }
+            };
+
+            function hideLightboxDOM() {
+                document.getElementById("lightbox-modal").classList.add("hidden");
+                document.getElementById("lb-image").src = "";
+                currentLightboxIndex = -1;
+            }
+
+            function updateLightboxSelectBtn(photoId) {
+                const btn = document.getElementById("lb-select-btn");
+                const isSel = selectedPhotoIds.has(photoId);
+                if (isSel) {
+                    btn.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border bg-emerald-500 border-emerald-400 text-white transition";
+                    btn.textContent = "✓ Selected in Basket";
+                } else {
+                    btn.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border bg-gray-800 border-gray-600 text-gray-200 hover:bg-gray-700 transition";
+                    btn.textContent = "+ Select Photo";
+                }
+            }
+
+            window.toggleSelectFromLightbox = function() {
+                if (currentLightboxIndex < 0 || currentLightboxIndex >= filteredPhotos.length) return;
+                const p = filteredPhotos[currentLightboxIndex];
+                window.toggleSelectPhoto(p.id);
+                updateLightboxSelectBtn(p.id);
+            };
+
+            window.closeLightbox = function() {
+                const modal = document.getElementById("lightbox-modal");
+                if (modal.classList.contains("hidden")) return;
+                hideLightboxDOM();
+                if (lightboxHistoryPushed) {
+                    lightboxHistoryPushed = false;
+                    try {
+                        history.back();
+                    } catch (e) {}
+                }
+            };
+
+            window.addEventListener("popstate", function(e) {
+                const modal = document.getElementById("lightbox-modal");
+                if (!modal.classList.contains("hidden")) {
+                    lightboxHistoryPushed = false;
+                    hideLightboxDOM();
+                }
+            });
+
+            window.lightboxPrev = function() {
+                if (filteredPhotos.length === 0) return;
+                currentLightboxIndex = (currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length;
+                window.openLightbox(currentLightboxIndex);
+            };
+
+            window.lightboxNext = function() {
+                if (filteredPhotos.length === 0) return;
+                currentLightboxIndex = (currentLightboxIndex + 1) % filteredPhotos.length;
+                window.openLightbox(currentLightboxIndex);
+            };
+
+            document.addEventListener("keydown", function(e) {
+                const modal = document.getElementById("lightbox-modal");
+                if (modal.classList.contains("hidden")) return;
+                if (e.key === "Escape") window.closeLightbox();
+                else if (e.key === "ArrowLeft") window.lightboxPrev();
+                else if (e.key === "ArrowRight") window.lightboxNext();
+                else if (e.key === " ") {
+                    e.preventDefault();
+                    window.toggleSelectFromLightbox();
+                }
+            });
+
+            // Fault-tolerant photo fetcher with 4-attempt automatic retry & thumbnail fallback
+            async function fetchPhotoBlobWithRetry(item, maxAttempts = 4) {
+                const verQ = item.v ? ("?v=" + encodeURIComponent(item.v)) : "";
+                const retryPrefix = verQ ? (verQ + "&retry=") : "?retry=";
+
+                for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+                    try {
+                        const url = attempt === 1
+                            ? (item.full + verQ)
+                            : (item.full + `${retryPrefix}${attempt}`);
+                        const resp = await fetch(url, { cache: attempt > 1 ? "reload" : "default" });
+                        if (resp && resp.ok) {
+                            return await resp.blob();
+                        }
+                    } catch (err) {
+                        // Transient network or HTTP/2 stream glitch; wait briefly and retry
+                    }
+                    await new Promise(r => setTimeout(r, 300 * attempt));
+                }
+
+                if (item.thumb) {
+                    try {
+                        const tResp = await fetch(item.thumb + verQ);
+                        if (tResp && tResp.ok) return await tResp.blob();
+                    } catch (e) {}
+                }
+                return null;
+            }
+
+            // ============================================================================
+            // DIRECT-TO-FOLDER SMART DOWNLOAD ENGINE (Single "Bates_Family" Folder Hierarchy)
+            // Isolated IndexedDB & Storage DB from Haddad Family so both can live on the same PC.
+            // ============================================================================
+            const IDB_NAME = "BatesFamilyArchiveFolderDB_v1";
+            const IDB_STORE = "folderHandles";
+            const IDB_KEY = "batesFamilyMasterDir";
+
+            function openFolderHandleDB() {
+                return new Promise((resolve, reject) => {
+                    const req = indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = () => {
+                        const db = req.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+
+            async function getSavedBatesFolderHandle() {
+                try {
+                    const db = await openFolderHandleDB();
+                    return await new Promise((resolve) => {
+                        const tx = db.transaction(IDB_STORE, "readonly");
+                        const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+                        req.onsuccess = () => resolve(req.result || null);
+                        req.onerror = () => resolve(null);
+                    });
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            async function saveBatesFolderHandle(handle) {
+                try {
+                    const db = await openFolderHandleDB();
+                    await new Promise((resolve) => {
+                        const tx = db.transaction(IDB_STORE, "readwrite");
+                        tx.objectStore(IDB_STORE).put(handle, IDB_KEY);
+                        tx.oncomplete = () => resolve();
+                        tx.onerror = () => resolve();
+                    });
+                } catch (e) {}
+            }
+
+            async function clearSavedBatesFolderHandle() {
+                try {
+                    const db = await openFolderHandleDB();
+                    await new Promise((resolve) => {
+                        const tx = db.transaction(IDB_STORE, "readwrite");
+                        tx.objectStore(IDB_STORE).delete(IDB_KEY);
+                        tx.oncomplete = () => resolve();
+                        tx.onerror = () => resolve();
+                    });
+                } catch (e) {}
+            }
+
+            async function verifyDirectoryExistsAndWritable(dirHandle) {
+                if (!dirHandle) return false;
+                try {
+                    let perm = await dirHandle.queryPermission({ mode: "readwrite" });
+                    if (perm !== "granted") {
+                        perm = await dirHandle.requestPermission({ mode: "readwrite" });
+                    }
+                    if (perm !== "granted") return false;
+                    const iter = dirHandle.entries();
+                    await iter.next();
+                    return true;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            async function resolveBatesFamilyDirectoryHandle() {
+                const savedHandle = await getSavedBatesFolderHandle();
+                if (savedHandle) {
+                    if (savedHandle.parentHandle && await verifyDirectoryExistsAndWritable(savedHandle.parentHandle)) {
+                        try {
+                            const batesDir = await savedHandle.parentHandle.getDirectoryHandle("Bates_Family", { create: true });
+                            await saveBatesFolderHandle({ parentHandle: savedHandle.parentHandle, batesDir: batesDir });
+                            return batesDir;
+                        } catch (e) {}
+                    }
+                    const direct = savedHandle.batesDir || savedHandle;
+                    if (direct && typeof direct.queryPermission === "function" && await verifyDirectoryExistsAndWritable(direct)) {
+                        return direct;
+                    }
+                    await clearSavedBatesFolderHandle();
+                }
+
+                let pickedDir = null;
+                try {
+                    pickedDir = await window.showDirectoryPicker({
+                        id: "bates_family_root_picker",
+                        mode: "readwrite"
+                    });
+                } catch (pickErr) {
+                    if (pickErr && pickErr.name === "SecurityError") {
+                        alert("Chrome protects the root of that system folder. Please select 'My Drive', 'Documents', or click 'New folder' and name it 'Bates_Family'.");
+                        pickedDir = await window.showDirectoryPicker({
+                            id: "bates_family_root_picker",
+                            mode: "readwrite",
+                            startIn: "documents"
+                        });
+                    } else {
+                        throw pickErr;
+                    }
+                }
+
+                if (pickedDir.name && pickedDir.name.toLowerCase().startsWith("bates_family")) {
+                    await saveBatesFolderHandle({ parentHandle: null, batesDir: pickedDir });
+                    return pickedDir;
+                } else {
+                    const batesDir = await pickedDir.getDirectoryHandle("Bates_Family", { create: true });
+                    await saveBatesFolderHandle({ parentHandle: pickedDir, batesDir: batesDir });
+                    return batesDir;
+                }
+            }
+
+            async function scanExistingBatesFamilyFolder(batesDir) {
+                const existingDecades = [];
+                const existingPhotosByKey = new Map();
+                const lookupByDecadeAndName = new Map();
+                allPhotos.forEach(p => {
+                    lookupByDecadeAndName.set(`${p.decade}/${p.name}`.toLowerCase(), p);
+                });
+
+                try {
+                    for await (const [entryName, entryHandle] of batesDir.entries()) {
+                        if (entryHandle.kind === "directory") {
+                            existingDecades.push(entryName);
+                            try {
+                                for await (const [fileName, fileHandle] of entryHandle.entries()) {
+                                    if (fileHandle.kind === "file" && /\.(jpg|jpeg|png|webp)$/i.test(fileName)) {
+                                        const relKey = `${entryName}/${fileName}`;
+                                        const meta = lookupByDecadeAndName.get(relKey.toLowerCase());
+                                        existingPhotosByKey.set(relKey.toLowerCase(), {
+                                            decade: entryName,
+                                            name: fileName,
+                                            url: relKey,
+                                            caption: meta && meta.caption ? meta.caption : ""
+                                        });
+                                    }
+                                }
+                            } catch (e) {}
+                        }
+                    }
+                } catch (e) {}
+
+                return { existingDecades, existingPhotosByKey };
+            }
+
+            async function writeTextFileToDir(dirHandle, fileName, textContent) {
+                const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
+                const writable = await fileHandle.createWritable();
+                await writable.write(textContent);
+                await writable.close();
+            }
+
+            async function writeBlobFileToDir(dirHandle, fileName, blobContent) {
+                const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
+                const writable = await fileHandle.createWritable();
+                await writable.write(blobContent);
+                await writable.close();
+            }
+
+            async function packagePhotosDirectToBatesFolder(items, triggerBtn, statusEl, bulkBannerEl, bulkPctEl) {
+                const batesDir = await resolveBatesFamilyDirectoryHandle();
+
+                const origBtnHtml = triggerBtn ? triggerBtn.innerHTML : "";
+                if (triggerBtn) triggerBtn.disabled = true;
+                const bannerEl = bulkBannerEl || document.getElementById("bulk-download-status");
+                const bannerTextEl = document.getElementById("bulk-download-status-text");
+                const bannerPctEl = bulkPctEl || document.getElementById("bulk-download-pct");
+                if (bannerEl) bannerEl.classList.remove("hidden");
+
+                try {
+                    const preScan = await scanExistingBatesFamilyFolder(batesDir);
+                    const decadeDirCache = new Map();
+
+                    async function getDecadeSubfolder(decadeName) {
+                        if (decadeDirCache.has(decadeName)) return decadeDirCache.get(decadeName);
+                        const dHandle = await batesDir.getDirectoryHandle(decadeName, { create: true });
+                        decadeDirCache.set(decadeName, dHandle);
+                        return dHandle;
+                    }
+
+                    let completed = 0;
+                    const batchSize = 6;
+
+                    for (let i = 0; i < items.length; i += batchSize) {
+                        const chunk = items.slice(i, i + batchSize);
+                        await Promise.all(chunk.map(async (item) => {
+                            const blob = await fetchPhotoBlobWithRetry(item, 4);
+                            if (blob) {
+                                const decFolder = await getDecadeSubfolder(item.decade);
+                                await writeBlobFileToDir(decFolder, item.name, blob);
+                                const relKey = `${item.decade}/${item.name}`;
+                                preScan.existingPhotosByKey.set(relKey.toLowerCase(), {
+                                    decade: item.decade,
+                                    name: item.name,
+                                    url: relKey,
+                                    caption: item.caption || ""
+                                });
+                            }
+
+                            completed++;
+                            const pct = Math.round((completed / items.length) * 100);
+                            if (triggerBtn) {
+                                triggerBtn.innerHTML = `<span>⏳ Saving to Bates_Family (${completed.toLocaleString()} / ${items.length.toLocaleString()} &bull; ${pct}%)...</span>`;
+                            }
+                            const msg = `Saving directly into Bates_Family/${item.decade}/${item.name} (${completed.toLocaleString()} of ${items.length.toLocaleString()})...`;
+                            if (statusEl) statusEl.textContent = msg;
+                            if (bannerTextEl) bannerTextEl.textContent = msg;
+                            if (bannerPctEl) bannerPctEl.textContent = `${pct}%`;
+                        }));
+                    }
+
+                    const postScan = await scanExistingBatesFamilyFolder(batesDir);
+                    const mergedMap = postScan.existingPhotosByKey.size > 0 ? postScan.existingPhotosByKey : preScan.existingPhotosByKey;
+                    const cumulativeManifest = Array.from(mergedMap.values());
+                    const allDecadesInFolder = Array.from(new Set(cumulativeManifest.map(x => x.decade)));
+
+                    const includePlayerChk = document.getElementById("chk-include-player-top");
+                    const shouldIncludePlayer = includePlayerChk ? includePlayerChk.checked : true;
+                    if (shouldIncludePlayer) {
+                        const manifestJson = JSON.stringify(cumulativeManifest);
+                        const siblingFoldersJson = JSON.stringify(["Bates_Family", ...getKnownZipFolderNames()]);
+                        const jsFileContent = `window.NORGEM_EXTRACTED_ZIP_MANIFEST = ${manifestJson};\nwindow.NORGEM_KNOWN_SIBLING_FOLDERS = ${siblingFoldersJson};\n`;
+                        await writeTextFileToDir(batesDir, "norgem_extracted_manifest.js", jsFileContent);
+
+                        const playerResp = await fetch("Bates_Family_Slideshow_Player.html?v=20261203");
+                        if (playerResp.ok) {
+                            let playerHtml = await playerResp.text();
+                            const injectTag = `<script>window.NORGEM_EXTRACTED_ZIP_MANIFEST = ${manifestJson}; window.NORGEM_KNOWN_SIBLING_FOLDERS = ${siblingFoldersJson};<\/script>`;
+                            if (playerHtml.includes("<!-- INJECTED_ZIP_MANIFEST_PLACEHOLDER -->")) {
+                                playerHtml = playerHtml.replace("<!-- INJECTED_ZIP_MANIFEST_PLACEHOLDER -->", injectTag);
+                            } else {
+                                playerHtml = playerHtml.replace("</head>", `${injectTag}\n</head>`);
+                            }
+                            await writeTextFileToDir(batesDir, "Bates_Family_Slideshow_Player.html", playerHtml);
+                        }
+                    }
+
+                    autoSelectActiveDecades = false;
+                    selectedPhotoIds.clear();
+                    saveSelection();
+                    renderDecadePills();
+                    renderGrid();
+                    updateBasketUI();
+
+                    const doneMsg = `✓ Saved ${items.length.toLocaleString()} photos directly into your Bates_Family folder! (Bates_Family now holds ${cumulativeManifest.length.toLocaleString()} photos across: ${allDecadesInFolder.join(", ")}).`;
+                    if (statusEl) statusEl.textContent = doneMsg;
+                    if (bannerTextEl) bannerTextEl.textContent = doneMsg;
+                    if (bannerPctEl) bannerPctEl.textContent = `100%`;
+                } finally {
+                    if (triggerBtn) {
+                        triggerBtn.disabled = false;
+                        triggerBtn.innerHTML = origBtnHtml;
+                    }
+                }
+            }
+
+            // Client-Side .ZIP Bundler using JSZip (Automatic Fallback if showDirectoryPicker is unavailable)
+            async function packagePhotosIntoZip(items, zipFilenamePrefix, triggerBtn, statusEl, bulkBannerEl, bulkPctEl) {
+                if (!items || items.length === 0) return;
+
+                if (items.length === 1) {
+                    const a = document.createElement("a");
+                    const verQ = items[0].v ? ("?v=" + encodeURIComponent(items[0].v)) : "";
+                    a.href = items[0].full + verQ;
+                    a.download = items[0].name;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    return;
+                }
+
+                if (typeof window.showDirectoryPicker === "function") {
+                    try {
+                        await packagePhotosDirectToBatesFolder(items, triggerBtn, statusEl, bulkBannerEl, bulkPctEl);
+                        return;
+                    } catch (dirErr) {
+                        if (dirErr && dirErr.name === "AbortError") {
+                            return;
+                        }
+                        console.warn("Direct folder write unavailable, falling back to .ZIP download:", dirErr);
+                    }
+                }
+
+                const origBtnHtml = triggerBtn ? triggerBtn.innerHTML : "";
+                if (triggerBtn) triggerBtn.disabled = true;
+                const bannerEl = bulkBannerEl || document.getElementById("bulk-download-status");
+                const bannerTextEl = document.getElementById("bulk-download-status-text");
+                const bannerPctEl = bulkPctEl || document.getElementById("bulk-download-pct");
+                if (bannerEl) bannerEl.classList.remove("hidden");
+
+                try {
+                    const zip = new JSZip();
+                    let completed = 0;
+                    const successfullyPackagedItems = [];
+                    const batchSize = 6;
+
+                    for (let i = 0; i < items.length; i += batchSize) {
+                        const chunk = items.slice(i, i + batchSize);
+                        await Promise.all(chunk.map(async (item) => {
+                            const blob = await fetchPhotoBlobWithRetry(item, 4);
+                            if (blob) {
+                                zip.file(`${item.decade}/${item.name}`, blob);
+                                successfullyPackagedItems.push(item);
+                            } else {
+                                console.warn(`Skipped unreachable photo after 4 retries: ${item.decade}/${item.name}`);
+                            }
+
+                            completed++;
+                            const pct = Math.round((completed / items.length) * 100);
+                            if (triggerBtn) {
+                                triggerBtn.innerHTML = `<span>⏳ Preparing for Immediate Download (${completed.toLocaleString()} / ${items.length.toLocaleString()} &bull; ${pct}%)...</span>`;
+                            }
+                            const msg = `Preparing for Immediate Download: adding ${item.decade}/${item.name} (${completed.toLocaleString()} of ${items.length.toLocaleString()})...`;
+                            if (statusEl) statusEl.textContent = msg;
+                            if (bannerTextEl) bannerTextEl.textContent = msg;
+                            if (bannerPctEl) bannerPctEl.textContent = `${pct}%`;
+                        }));
+                    }
+
+                    const includePlayerChk = document.getElementById("chk-include-player-top");
+                    const shouldIncludePlayer = includePlayerChk ? includePlayerChk.checked : true;
+                    if (shouldIncludePlayer) {
+                        try {
+                            const manifestItems = successfullyPackagedItems.length > 0 ? successfullyPackagedItems : items;
+                            const embeddedManifest = manifestItems.map(item => ({
+                                decade: item.decade,
+                                name: item.name,
+                                url: `${item.decade}/${item.name}`,
+                                caption: item.caption || ""
+                            }));
+                            const manifestJson = JSON.stringify(embeddedManifest);
+
+                            const dateStr = new Date().toISOString().slice(0, 10);
+                            recordKnownZipFolderName("Bates_Family");
+                            recordKnownZipFolderName("Bates_Family_Photo_Archive");
+                            recordKnownZipFolderName(`${zipFilenamePrefix}_${dateStr}`);
+                            const siblingFoldersJson = JSON.stringify(getKnownZipFolderNames());
+
+                            const jsFileContent = `window.NORGEM_EXTRACTED_ZIP_MANIFEST = ${manifestJson};\nwindow.NORGEM_KNOWN_SIBLING_FOLDERS = ${siblingFoldersJson};\n`;
+                            zip.file("norgem_extracted_manifest.js", jsFileContent);
+
+                            const playerResp = await fetch("Bates_Family_Slideshow_Player.html?v=20261203");
+                            if (playerResp.ok) {
+                                let playerHtml = await playerResp.text();
+                                const injectTag = `<script>window.NORGEM_EXTRACTED_ZIP_MANIFEST = ${manifestJson}; window.NORGEM_KNOWN_SIBLING_FOLDERS = ${siblingFoldersJson};<\/script>`;
+                                if (playerHtml.includes("<!-- INJECTED_ZIP_MANIFEST_PLACEHOLDER -->")) {
+                                    playerHtml = playerHtml.replace("<!-- INJECTED_ZIP_MANIFEST_PLACEHOLDER -->", injectTag);
+                                } else {
+                                    playerHtml = playerHtml.replace("</head>", `${injectTag}\n</head>`);
+                                }
+                                zip.file("Bates_Family_Slideshow_Player.html", playerHtml);
+                            }
+                        } catch (e) {
+                            console.error("Slideshow bundle warning:", e);
+                        }
+                    }
+
+                    if (triggerBtn) triggerBtn.innerHTML = `<span>⬇ Starting Immediate Download...</span>`;
+                    if (statusEl) statusEl.textContent = `Finalizing Bates_Family_Photo_Archive.zip for ${items.length.toLocaleString()} photos...`;
+
+                    const zipBlob = await zip.generateAsync({ type: "blob", compression: "STORE" });
+                    const url = URL.createObjectURL(zipBlob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "Bates_Family_Photo_Archive.zip";
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 15000);
+
+                    autoSelectActiveDecades = false;
+                    selectedPhotoIds.clear();
+                    saveSelection();
+                    renderDecadePills();
+                    renderGrid();
+                    updateBasketUI();
+
+                    const doneMsg = `✓ Immediate Download complete (${items.length.toLocaleString()} photos + Slideshow .HTML + Auto-Loader .JS)! Basket cleared for your next selection.`;
+                    if (statusEl) statusEl.textContent = doneMsg;
+                    if (bannerTextEl) bannerTextEl.textContent = doneMsg;
+                    if (bannerPctEl) bannerPctEl.textContent = `100%`;
+                } catch (err) {
+                    console.error(err);
+                    alert("An error occurred while preparing the download: " + err.message);
+                    if (statusEl) statusEl.textContent = "Error preparing download. Please try again.";
+                } finally {
+                    if (triggerBtn) {
+                        triggerBtn.disabled = false;
+                        triggerBtn.innerHTML = origBtnHtml;
+                    }
+                }
+            }
+
+            window.syncIncludePlayerCheckbox = function(checked) {
+                const topChk = document.getElementById("chk-include-player-top");
+                const basketChk = document.getElementById("chk-include-player-basket");
+                if (topChk) topChk.checked = !!checked;
+                if (basketChk) basketChk.checked = !!checked;
+            };
+
+            window.downloadSelectedAsZip = async function() {
+                if (selectedPhotoIds.size === 0) return;
+                const items = Array.from(selectedPhotoIds).map(id => photoMap.get(id)).filter(Boolean);
+                const btn = document.getElementById("btn-download-zip");
+                const statusEl = document.getElementById("basket-status-text");
+                await packagePhotosIntoZip(items, `Bates_Family_Selected_${items.length}_Photos`, btn, statusEl, null, null);
+            };
+
+            window.downloadCurrentDecadesAsZip = async function() {
+                if (filteredPhotos.length === 0) {
+                    alert("No photos are currently in view to download.");
+                    return;
+                }
+                const decLabel = Array.from(activeDecades).join("-");
+                const btn = document.getElementById("btn-download-current-decades");
+                const bannerEl = document.getElementById("bulk-download-status");
+                const statusEl = document.getElementById("bulk-download-status-text");
+                const pctEl = document.getElementById("bulk-download-pct");
+                await packagePhotosIntoZip(filteredPhotos, `Bates_Family_${decLabel}_${filteredPhotos.length}_Photos`, btn, statusEl, bannerEl, pctEl);
+            };
+
+            window.downloadAllDecadesAsZip = async function() {
+                if (allPhotos.length === 0) return;
+                const totalMB = Math.round((manifest.total_bytes || 0) / (1024 * 1024));
+                const ok = confirm(
+                    `Download the complete Bates Family Archive (${allPhotos.length.toLocaleString()} photos, ~${totalMB} MB)?\n\n` +
+                    `All photos will be saved in a single .ZIP file (or directly into your Bates_Family folder) and automatically organized into separate folders for each decade (Pre-1940s through 2020s and Highlights).`
+                );
+                if (!ok) return;
+                const btn = document.getElementById("btn-download-all-decades");
+                const bannerEl = document.getElementById("bulk-download-status");
+                const statusEl = document.getElementById("bulk-download-status-text");
+                const pctEl = document.getElementById("bulk-download-pct");
+                await packagePhotosIntoZip(allPhotos, `Bates_Family_Complete_Archive_All_Decades_${allPhotos.length}_Photos`, btn, statusEl, bannerEl, pctEl);
+            };
+
+            document.addEventListener("DOMContentLoaded", init);
+        })();
+        </script>
+    </main>
 
     <!-- Footer -->
     <footer class="bg-brand-peach border-t border-orange-200 text-gray-800 py-8 mt-12">
