@@ -61,7 +61,7 @@
     <!-- Main Content -->
     <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-        <script src="assets/img/BatesArchive/manifest.js?v=20261203"></script>
+        <script src="assets/img/BatesArchive/manifest.js?v=20261203_1405"></script>
 
         <div class="max-w-7xl mx-auto pb-28">
             <div class="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-4 gap-2">
@@ -101,9 +101,9 @@
                             <span>🛒 Fill Your Basket for Later Download (<span id="btn-top-select-all-count">0</span> Photos)</span>
                         </button>
                         <button onclick="selectEntireArchive()" class="px-4 py-2.5 rounded-xl bg-brand-dark hover:bg-gray-800 text-white font-bold text-sm shadow-md transition flex items-center gap-2" title="Add all Bates Family archive photos across every decade into your download basket">
-                            <span>🛒 Fill Basket: All Decades (<span id="btn-top-all-archive-count">166</span> Photos)</span>
+                            <span>🛒 Fill Basket: All Decades (<span id="btn-top-all-archive-count">165</span> Photos)</span>
                         </button>
-                        <a href="Bates_Family_Slideshow_Player.html?v=20261203" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-400/50 font-bold text-sm shadow-md transition flex items-center gap-2" title="Preview the Bates Family Slideshow Player online">
+                        <a href="Bates_Family_Slideshow_Player.html?v=20261203_1405" target="_blank" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-400/50 font-bold text-sm shadow-md transition flex items-center gap-2" title="Preview the Bates Family Slideshow Player online">
                             <span>📺 Preview Slideshow</span>
                         </a>
                         <a href="Bates_Family_Photo_Download_Instructions.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-blue-800 hover:bg-blue-900 text-white border border-blue-400/40 font-bold text-sm shadow-md transition flex items-center gap-2" title="Open printable 1-page Detailed Download Instructions">
@@ -133,10 +133,10 @@
                     </h2>
                     <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
                         <span class="px-3 py-1.5 rounded-lg bg-brand-peach-light border border-orange-200 text-gray-800">
-                            Total Archive: <strong id="stat-total-photos">166</strong>
+                            Total Archive: <strong id="stat-total-photos">165</strong>
                         </span>
                         <span class="px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
-                            Captioned: <strong id="stat-captioned-photos">138</strong>
+                            Captioned: <strong id="stat-captioned-photos">155</strong>
                         </span>
                         <span class="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-800">
                             Showing: <strong id="stat-showing-photos" class="text-brand-teal">0</strong>
@@ -166,7 +166,7 @@
                         <span>🛒 Fill Your Basket for Later Download (<span id="btn-select-all-count">0</span>)</span>
                     </button>
                     <button onclick="selectEntireArchive()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-teal hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition" title="Add all archive photos across every decade into your basket">
-                        <span>🛒 Fill Basket: All <span id="btn-toolbar-all-archive-count">166</span> Photos</span>
+                        <span>🛒 Fill Basket: All <span id="btn-toolbar-all-archive-count">165</span> Photos</span>
                     </button>
                     <button onclick="clearSelection()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold transition">
                         <span>✕ Empty Basket</span>
@@ -175,7 +175,7 @@
                         <span>🛒 View Selected Only (<span id="btn-selected-count">0</span>)</span>
                     </button>
                     <button onclick="filterCaptionedOnly()" id="btn-view-captioned" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-orange-300 bg-orange-50 hover:bg-orange-100 text-orange-950 text-sm font-semibold transition" title="Show only photos with family captions">
-                        <span>🏷️ Captioned Only (<span id="btn-captioned-count">138</span>)</span>
+                        <span>🏷️ Captioned Only (<span id="btn-captioned-count">155</span>)</span>
                     </button>
                 </div>
 
@@ -1123,7 +1123,7 @@
                         const jsFileContent = `window.NORGEM_EXTRACTED_ZIP_MANIFEST = ${manifestJson};\nwindow.NORGEM_KNOWN_SIBLING_FOLDERS = ${siblingFoldersJson};\n`;
                         await writeTextFileToDir(batesDir, "norgem_extracted_manifest.js", jsFileContent);
 
-                        const playerResp = await fetch("Bates_Family_Slideshow_Player.html?v=20261203");
+                        const playerResp = await fetch("Bates_Family_Slideshow_Player.html?v=20261203_1405");
                         if (playerResp.ok) {
                             let playerHtml = await playerResp.text();
                             const injectTag = `<script>window.NORGEM_EXTRACTED_ZIP_MANIFEST = ${manifestJson}; window.NORGEM_KNOWN_SIBLING_FOLDERS = ${siblingFoldersJson};<\/script>`;
@@ -1240,7 +1240,7 @@
                             const jsFileContent = `window.NORGEM_EXTRACTED_ZIP_MANIFEST = ${manifestJson};\nwindow.NORGEM_KNOWN_SIBLING_FOLDERS = ${siblingFoldersJson};\n`;
                             zip.file("norgem_extracted_manifest.js", jsFileContent);
 
-                            const playerResp = await fetch("Bates_Family_Slideshow_Player.html?v=20261203");
+                            const playerResp = await fetch("Bates_Family_Slideshow_Player.html?v=20261203_1405");
                             if (playerResp.ok) {
                                 let playerHtml = await playerResp.text();
                                 const injectTag = `<script>window.NORGEM_EXTRACTED_ZIP_MANIFEST = ${manifestJson}; window.NORGEM_KNOWN_SIBLING_FOLDERS = ${siblingFoldersJson};<\/script>`;

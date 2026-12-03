@@ -544,7 +544,7 @@ def build_slideshow_player():
 </style>
 <!-- INJECTED_ZIP_MANIFEST_PLACEHOLDER -->
 <script src="norgem_extracted_manifest.js" onerror=""></script>
-<script src="assets/img/BatesArchive/manifest.js?v=20261203" onerror=""></script>
+<script src="assets/img/BatesArchive/manifest.js?v=20261203_1405" onerror=""></script>
 </head>
 <body>
 
